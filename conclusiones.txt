@@ -1,0 +1,19 @@
+Hallazgos y conclusiones
+
+1. La prueba fue disenada para garantizar una llegada constante de al menos 20 transacciones 
+por segundo usando el executor constant-arrival-rate de k6.
+2. El script valida de forma automatica los criterios del ejercicio:
+- latencia maxima por peticion menor a 1.5 segundos
+- tasa de error menor al 3%
+- respuesta HTTP 201
+- presencia de token en la respuesta
+3. En la ejecucion realizada contra el servicio real se obtuvieron 1201 peticiones en 60 
+segundos, equivalente a 19.87 req/s promedio medido por k6 y 20 iteraciones/s 
+configuradas en el escenario.
+4. El tiempo de respuesta observado cumplio el objetivo:
+- maximo: 733.947 ms
+- p95: 356.2396 ms
+- promedio: 340.3889 ms
+5. La tasa de error observada fue 0%, por lo que tambien cumplio el criterio menor al 3%.
+6. El comportamiento relevante del endpoint es que responde con HTTP 201 Created, no con HTTP 200. Ese ajuste fue necesario para que la validacion funcional reflejara correctamente el servicio real.
+7. El archivo results/summary.json corresponde a una corrida valida y puede incluirse en el repositorio publico como evidencia reproducible.
